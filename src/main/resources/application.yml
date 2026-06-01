@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: booking-system
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/booking}
+    username: ${DB_USER:rizefarm}
+    password: ${DB_PASSWORD:password}
+
+
+  jpa:
+    hibernate:
+      ddl-auto: validate

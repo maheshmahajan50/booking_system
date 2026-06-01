@@ -1,11 +1,12 @@
 package com.booking.service;
 
 
+import com.booking.dto.request.AddSessionsRequest;
 import com.booking.dto.request.CreateOfferingRequest;
 import com.booking.dto.response.OfferingResponse;
-import com.booking.entity.Course;
-import com.booking.entity.Offering;
-import com.booking.entity.Teacher;
+import com.booking.entity.*;
+import com.booking.exception.ForbiddenException;
+import com.booking.exception.InvalidRequestException;
 import com.booking.exception.ResourceNotFoundException;
 import com.booking.repository.*;
 import com.booking.util.DtoMapper;
@@ -15,6 +16,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.List;
 
 
 @Service
@@ -24,6 +27,8 @@ public class OfferingService {
     private final TeacherRepository teacherRepository;
     private final CourseRepository courseRepository;
     private final OfferingRepository offeringRepository;
+    private final SessionRepository sessionRepository;
+    private final BookingRepository bookingRepository;
 
     @Transactional
     public OfferingResponse createOffering(Long teacherId, CreateOfferingRequest req) {
@@ -47,5 +52,73 @@ public class OfferingService {
         return DtoMapper.toOfferingResponse(saved, ZoneId.of(teacher.getTimezone()), 0);
     }
 
+    @Transactional
+    public OfferingResponse addSessions(Long teacherId, Long offeringId, AddSessionsRequest req) {
+        Offering offering = offeringRepository.findById(offeringId)
+                .orElseThrow(() -> ResourceNotFoundException.of("Offering", offeringId));
 
+        if (!offering.getTeacher().getId().equals(teacherId)) {
+            throw new ForbiddenException("Teacher " + teacherId + " does not own offering " + offeringId);
+        }
+
+        for (AddSessionsRequest.SessionInput in : req.getSessions()) {
+            if (!in.getEndTime().isAfter(in.getStartTime())) {
+                throw new InvalidRequestException(
+                        "Session endTime (" + in.getEndTime() + ") must be after startTime (" + in.getStartTime() + ")");
+            }
+        }
+
+        List<Session> existing = sessionRepository.findByOfferingIdOrderByStartTimeAsc(offeringId);
+        List<Session> newSessions = new ArrayList<>();
+
+        for (AddSessionsRequest.SessionInput in : req.getSessions()) {
+            Session candidate = Session.builder()
+                    .offering(offering)
+                    .startTime(in.getStartTime().toInstant())
+                    .endTime(in.getEndTime().toInstant())
+                    .build();
+            assertNoSelfOverlap(candidate, existing);
+            assertNoSelfOverlap(candidate, newSessions);
+            newSessions.add(candidate);
+        }
+
+        sessionRepository.saveAll(newSessions);
+
+        Offering updated = offeringRepository.findById(offeringId).orElseThrow();
+
+        updated.getSessions().size();
+
+        long bookedCount = bookingRepository.countByOfferingIdAndStatus(offeringId, Booking.BookingStatus.CONFIRMED);
+        return DtoMapper.toOfferingResponse(updated, ZoneId.of(offering.getTeacher().getTimezone()), bookedCount);
+    }
+
+    @Transactional(readOnly = true)
+    public List<OfferingResponse> getTeacherOfferings(Long teacherId, String viewTimezone) {
+        if (!teacherRepository.existsById(teacherId)) {
+            throw ResourceNotFoundException.of("Teacher", teacherId);
+        }
+        ZoneId zone = viewTimezone != null
+                ? TimezoneUtil.parseOrThrow(viewTimezone)
+                : ZoneId.of(teacherRepository.findById(teacherId).orElseThrow().getTimezone());
+
+        return offeringRepository.findByTeacherIdOrderByIdDesc(teacherId).stream()
+                .map(o -> {
+                    o.getSessions().size();
+                    long booked = bookingRepository.countByOfferingIdAndStatus(o.getId(), Booking.BookingStatus.CONFIRMED);
+                    return DtoMapper.toOfferingResponse(o, zone, booked);
+                })
+                .toList();
+    }
+
+    private void assertNoSelfOverlap(Session candidate, List<Session> others) {
+        for (Session other : others) {
+            if (candidate.getStartTime().isBefore(other.getEndTime())
+                    && candidate.getEndTime().isAfter(other.getStartTime())) {
+                throw new InvalidRequestException(
+                        "Session " + candidate.getStartTime() + "—" + candidate.getEndTime()
+                                + " overlaps another session on the same offering ("
+                                + other.getStartTime() + "—" + other.getEndTime() + ")");
+            }
+        }
+    }
 }

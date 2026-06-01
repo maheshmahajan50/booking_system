@@ -1,0 +1,622 @@
+{
+  "info": {
+    "_postman_id": "e4c2ad8e-6ad9-41ad-9232-d167706f84bd",
+    "name": "tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54369456"
+  },
+  "item": [
+    {
+      "name": "teachers",
+      "item": [
+        {
+          "name": "teacher offerings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Teacher-Id",
+                "value": "1"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n        \"courseId\": 1,\n        \"name\": \"Saturday Batch - June\",\n        \"timezone\": \"America/New_York\",\n        \"capacity\": 30\n      }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/teachers/offerings",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "teachers",
+                "offerings"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "teacher offerings",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Teacher-Id",
+                    "value": "1"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n        \"courseId\": 1,\n        \"name\": \"Saturday Batch - June\",\n        \"timezone\": \"America/New_York\",\n        \"capacity\": 30\n      }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/teachers/offerings",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "teachers",
+                    "offerings"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 29 May 2026 13:14:58 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"courseId\": 1,\n    \"courseTitle\": \"Python Coding\",\n    \"teacherId\": 1,\n    \"teacherName\": \"John Doe\",\n    \"teacherTimezone\": \"America/New_York\",\n    \"name\": \"Saturday Batch - June\",\n    \"offeringTimezone\": \"America/New_York\",\n    \"capacity\": 30,\n    \"bookedCount\": 0,\n    \"sessions\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "sessions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Teacher-Id",
+                "value": "1"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n        \"sessions\": [\n          {\"startTime\": \"2026-06-06T18:00:00-04:00\", \"endTime\": \"2026-06-06T19:00:00-04:00\"},\n          {\"startTime\": \"2026-06-13T18:00:00-04:00\", \"endTime\": \"2026-06-13T19:00:00-04:00\"},\n          {\"startTime\": \"2026-06-20T18:00:00-04:00\", \"endTime\": \"2026-06-20T19:00:00-04:00\"}\n        ]\n      }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/teachers/offerings/1/sessions",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "teachers",
+                "offerings",
+                "1",
+                "sessions"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "sessions",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Teacher-Id",
+                    "value": "1"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n        \"sessions\": [\n          {\"startTime\": \"2026-06-06T18:00:00-04:00\", \"endTime\": \"2026-06-06T19:00:00-04:00\"},\n          {\"startTime\": \"2026-06-13T18:00:00-04:00\", \"endTime\": \"2026-06-13T19:00:00-04:00\"},\n          {\"startTime\": \"2026-06-20T18:00:00-04:00\", \"endTime\": \"2026-06-20T19:00:00-04:00\"}\n        ]\n      }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/teachers/offerings/1/sessions",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "teachers",
+                    "offerings",
+                    "1",
+                    "sessions"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 29 May 2026 13:16:03 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"courseId\": 1,\n    \"courseTitle\": \"Python Coding\",\n    \"teacherId\": 1,\n    \"teacherName\": \"John Doe\",\n    \"teacherTimezone\": \"America/New_York\",\n    \"name\": \"Saturday Batch - June\",\n    \"offeringTimezone\": \"America/New_York\",\n    \"capacity\": 30,\n    \"bookedCount\": 0,\n    \"sessions\": [\n        {\n            \"id\": 1,\n            \"startTimeUtc\": \"2026-06-06T22:00:00Z\",\n            \"endTimeUtc\": \"2026-06-06T23:00:00Z\",\n            \"startTimeLocal\": \"2026-06-06T22:00:00Z\",\n            \"endTimeLocal\": \"2026-06-06T23:00:00Z\",\n            \"viewTimezone\": \"America/New_York\"\n        },\n        {\n            \"id\": 2,\n            \"startTimeUtc\": \"2026-06-13T22:00:00Z\",\n            \"endTimeUtc\": \"2026-06-13T23:00:00Z\",\n            \"startTimeLocal\": \"2026-06-13T22:00:00Z\",\n            \"endTimeLocal\": \"2026-06-13T23:00:00Z\",\n            \"viewTimezone\": \"America/New_York\"\n        },\n        {\n            \"id\": 3,\n            \"startTimeUtc\": \"2026-06-20T22:00:00Z\",\n            \"endTimeUtc\": \"2026-06-20T23:00:00Z\",\n            \"startTimeLocal\": \"2026-06-20T22:00:00Z\",\n            \"endTimeLocal\": \"2026-06-20T23:00:00Z\",\n            \"viewTimezone\": \"America/New_York\"\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "all offers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Teacher-Id",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/teachers/offerings?page=0&size=1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "teachers",
+                "offerings"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "type": "text"
+                },
+                {
+                  "key": "size",
+                  "value": "1",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "all offers",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Teacher-Id",
+                    "value": "1"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:8080/api/teachers/offerings",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "teachers",
+                    "offerings"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 01 Jun 2026 10:39:52 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"data\": [\n        {\n            \"id\": 2,\n            \"courseId\": 1,\n            \"courseTitle\": \"Python Coding\",\n            \"teacherId\": 1,\n            \"teacherName\": \"John Doe\",\n            \"teacherTimezone\": \"America/New_York\",\n            \"name\": \"Saturday Batch - June\",\n            \"offeringTimezone\": \"America/New_York\",\n            \"capacity\": 30,\n            \"bookedCount\": 0,\n            \"sessions\": []\n        },\n        {\n            \"id\": 1,\n            \"courseId\": 1,\n            \"courseTitle\": \"Python Coding\",\n            \"teacherId\": 1,\n            \"teacherName\": \"John Doe\",\n            \"teacherTimezone\": \"America/New_York\",\n            \"name\": \"Saturday Batch - June\",\n            \"offeringTimezone\": \"America/New_York\",\n            \"capacity\": 30,\n            \"bookedCount\": 0,\n            \"sessions\": [\n                {\n                    \"id\": 1,\n                    \"startTimeUtc\": \"2026-06-06T22:00:00Z\",\n                    \"endTimeUtc\": \"2026-06-06T23:00:00Z\",\n                    \"startTimeLocal\": \"2026-06-06T22:00:00Z\",\n                    \"endTimeLocal\": \"2026-06-06T23:00:00Z\",\n                    \"viewTimezone\": \"America/New_York\"\n                },\n                {\n                    \"id\": 2,\n                    \"startTimeUtc\": \"2026-06-13T22:00:00Z\",\n                    \"endTimeUtc\": \"2026-06-13T23:00:00Z\",\n                    \"startTimeLocal\": \"2026-06-13T22:00:00Z\",\n                    \"endTimeLocal\": \"2026-06-13T23:00:00Z\",\n                    \"viewTimezone\": \"America/New_York\"\n                },\n                {\n                    \"id\": 3,\n                    \"startTimeUtc\": \"2026-06-20T22:00:00Z\",\n                    \"endTimeUtc\": \"2026-06-20T23:00:00Z\",\n                    \"startTimeLocal\": \"2026-06-20T22:00:00Z\",\n                    \"endTimeLocal\": \"2026-06-20T23:00:00Z\",\n                    \"viewTimezone\": \"America/New_York\"\n                }\n            ]\n        }\n    ],\n    \"page\": 0,\n    \"size\": 20,\n    \"totalElements\": 2,\n    \"totalPages\": 1,\n    \"first\": true,\n    \"last\": true\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "parents",
+      "item": [
+        {
+          "name": "parent offerings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Parent-Id",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/parents/offerings?timezone=Asia/Kolkata&page=0&size=10",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "parents",
+                "offerings"
+              ],
+              "query": [
+                {
+                  "key": "timezone",
+                  "value": "Asia/Kolkata"
+                },
+                {
+                  "key": "page",
+                  "value": "0",
+                  "type": "text"
+                },
+                {
+                  "key": "size",
+                  "value": "10",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "parent offerings",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Parent-Id",
+                    "value": "1"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:8080/api/parents/offerings?timezone=Asia/Kolkata",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "parents",
+                    "offerings"
+                  ],
+                  "query": [
+                    {
+                      "key": "timezone",
+                      "value": "Asia/Kolkata"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 01 Jun 2026 10:41:32 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"data\": [\n        {\n            \"id\": 1,\n            \"courseId\": 1,\n            \"courseTitle\": \"Python Coding\",\n            \"teacherId\": 1,\n            \"teacherName\": \"John Doe\",\n            \"teacherTimezone\": \"America/New_York\",\n            \"name\": \"Saturday Batch - June\",\n            \"offeringTimezone\": \"America/New_York\",\n            \"capacity\": 30,\n            \"bookedCount\": 1,\n            \"sessions\": [\n                {\n                    \"id\": 1,\n                    \"startTimeUtc\": \"2026-06-06T22:00:00Z\",\n                    \"endTimeUtc\": \"2026-06-06T23:00:00Z\",\n                    \"startTimeLocal\": \"2026-06-06T22:00:00Z\",\n                    \"endTimeLocal\": \"2026-06-06T23:00:00Z\",\n                    \"viewTimezone\": \"Asia/Kolkata\"\n                },\n                {\n                    \"id\": 2,\n                    \"startTimeUtc\": \"2026-06-13T22:00:00Z\",\n                    \"endTimeUtc\": \"2026-06-13T23:00:00Z\",\n                    \"startTimeLocal\": \"2026-06-13T22:00:00Z\",\n                    \"endTimeLocal\": \"2026-06-13T23:00:00Z\",\n                    \"viewTimezone\": \"Asia/Kolkata\"\n                },\n                {\n                    \"id\": 3,\n                    \"startTimeUtc\": \"2026-06-20T22:00:00Z\",\n                    \"endTimeUtc\": \"2026-06-20T23:00:00Z\",\n                    \"startTimeLocal\": \"2026-06-20T22:00:00Z\",\n                    \"endTimeLocal\": \"2026-06-20T23:00:00Z\",\n                    \"viewTimezone\": \"Asia/Kolkata\"\n                }\n            ]\n        }\n    ],\n    \"page\": 0,\n    \"size\": 20,\n    \"totalElements\": 1,\n    \"totalPages\": 1,\n    \"first\": true,\n    \"last\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "parent bookings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Parent-Id",
+                "value": "1"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"offeringId\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/parents/bookings",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "parents",
+                "bookings"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "parent bookings",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Parent-Id",
+                    "value": "1"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"offeringId\": 1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/parents/bookings",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "parents",
+                    "bookings"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 29 May 2026 13:19:31 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"parentId\": 1,\n    \"offeringId\": 1,\n    \"status\": \"CONFIRMED\",\n    \"createdAt\": \"2026-05-29T13:19:31.837899Z\",\n    \"offering\": {\n        \"id\": 1,\n        \"courseId\": 1,\n        \"courseTitle\": \"Python Coding\",\n        \"teacherId\": 1,\n        \"teacherName\": \"John Doe\",\n        \"teacherTimezone\": \"America/New_York\",\n        \"name\": \"Saturday Batch - June\",\n        \"offeringTimezone\": \"America/New_York\",\n        \"capacity\": 30,\n        \"bookedCount\": 1,\n        \"sessions\": [\n            {\n                \"id\": 1,\n                \"startTimeUtc\": \"2026-06-06T22:00:00Z\",\n                \"endTimeUtc\": \"2026-06-06T23:00:00Z\",\n                \"startTimeLocal\": \"2026-06-06T22:00:00Z\",\n                \"endTimeLocal\": \"2026-06-06T23:00:00Z\",\n                \"viewTimezone\": \"Asia/Kolkata\"\n            },\n            {\n                \"id\": 2,\n                \"startTimeUtc\": \"2026-06-13T22:00:00Z\",\n                \"endTimeUtc\": \"2026-06-13T23:00:00Z\",\n                \"startTimeLocal\": \"2026-06-13T22:00:00Z\",\n                \"endTimeLocal\": \"2026-06-13T23:00:00Z\",\n                \"viewTimezone\": \"Asia/Kolkata\"\n            },\n            {\n                \"id\": 3,\n                \"startTimeUtc\": \"2026-06-20T22:00:00Z\",\n                \"endTimeUtc\": \"2026-06-20T23:00:00Z\",\n                \"startTimeLocal\": \"2026-06-20T22:00:00Z\",\n                \"endTimeLocal\": \"2026-06-20T23:00:00Z\",\n                \"viewTimezone\": \"Asia/Kolkata\"\n            }\n        ]\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "bookings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Parent-Id",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/parents/bookings?page=0&size=5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "parents",
+                "bookings"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "type": "text"
+                },
+                {
+                  "key": "size",
+                  "value": "5",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "bookings",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Parent-Id",
+                    "value": "1"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:8080/api/parents/bookings",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "parents",
+                    "bookings"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 01 Jun 2026 10:40:37 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"data\": [\n        {\n            \"id\": 1,\n            \"parentId\": 1,\n            \"offeringId\": 1,\n            \"status\": \"CONFIRMED\",\n            \"createdAt\": \"2026-06-01T10:40:30.766611Z\",\n            \"offering\": {\n                \"id\": 1,\n                \"courseId\": 1,\n                \"courseTitle\": \"Python Coding\",\n                \"teacherId\": 1,\n                \"teacherName\": \"John Doe\",\n                \"teacherTimezone\": \"America/New_York\",\n                \"name\": \"Saturday Batch - June\",\n                \"offeringTimezone\": \"America/New_York\",\n                \"capacity\": 30,\n                \"bookedCount\": 1,\n                \"sessions\": [\n                    {\n                        \"id\": 1,\n                        \"startTimeUtc\": \"2026-06-06T22:00:00Z\",\n                        \"endTimeUtc\": \"2026-06-06T23:00:00Z\",\n                        \"startTimeLocal\": \"2026-06-06T22:00:00Z\",\n                        \"endTimeLocal\": \"2026-06-06T23:00:00Z\",\n                        \"viewTimezone\": \"Asia/Kolkata\"\n                    },\n                    {\n                        \"id\": 2,\n                        \"startTimeUtc\": \"2026-06-13T22:00:00Z\",\n                        \"endTimeUtc\": \"2026-06-13T23:00:00Z\",\n                        \"startTimeLocal\": \"2026-06-13T22:00:00Z\",\n                        \"endTimeLocal\": \"2026-06-13T23:00:00Z\",\n                        \"viewTimezone\": \"Asia/Kolkata\"\n                    },\n                    {\n                        \"id\": 3,\n                        \"startTimeUtc\": \"2026-06-20T22:00:00Z\",\n                        \"endTimeUtc\": \"2026-06-20T23:00:00Z\",\n                        \"startTimeLocal\": \"2026-06-20T22:00:00Z\",\n                        \"endTimeLocal\": \"2026-06-20T23:00:00Z\",\n                        \"viewTimezone\": \"Asia/Kolkata\"\n                    }\n                ]\n            }\n        }\n    ],\n    \"page\": 0,\n    \"size\": 20,\n    \"totalElements\": 1,\n    \"totalPages\": 1,\n    \"first\": true,\n    \"last\": true\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@ package com.booking.exception;
 import com.booking.dto.response.ErrorResponse;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -22,6 +23,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleNotFound(ResourceNotFoundException ex) {
         return build(HttpStatus.NOT_FOUND, "Not Found", ex.getMessage(), List.of());
+    }
+
+    @ExceptionHandler(BookingConflictException.class)
+    public ResponseEntity<ErrorResponse> handleConflict(BookingConflictException ex) {
+        return build(HttpStatus.CONFLICT, "Booking Conflict", ex.getMessage(), ex.getConflicts());
     }
 
     @ExceptionHandler(InvalidRequestException.class)
@@ -56,6 +62,20 @@ public class GlobalExceptionHandler {
                 "Request body is malformed or contains invalid types", List.of());
     }
 
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResponse> handleDataIntegrity(DataIntegrityViolationException ex) {
+        // The most common cause is the uk_parent_offering unique constraint firing
+        // when two concurrent requests both try to book the same offering for the
+        // same parent. Map it to 409 Conflict.
+        String msg = ex.getMostSpecificCause().getMessage();
+        if (msg != null && msg.contains("uk_parent_offering")) {
+            return build(HttpStatus.CONFLICT, "Booking Conflict",
+                    "This offering is already booked by this parent", List.of());
+        }
+        log.warn("Data integrity violation", ex);
+        return build(HttpStatus.CONFLICT, "Data Integrity Violation",
+                "The request violates a data constraint", List.of(msg));
+    }
 
     @ExceptionHandler(NoHandlerFoundException.class)
     public ResponseEntity<ErrorResponse> handleNoHandler(NoHandlerFoundException ex) {

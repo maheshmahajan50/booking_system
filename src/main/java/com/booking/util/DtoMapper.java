@@ -1,8 +1,9 @@
 package com.booking.util;
 
+import com.booking.dto.response.BookingResponse;
 import com.booking.dto.response.OfferingResponse;
 import com.booking.dto.response.SessionResponse;
-
+import com.booking.entity.Booking;
 import com.booking.entity.Offering;
 import com.booking.entity.Session;
 
@@ -46,4 +47,14 @@ public final class DtoMapper {
                 .build();
     }
 
+    public static BookingResponse toBookingResponse(Booking b, OfferingResponse offering) {
+        return BookingResponse.builder()
+                .id(b.getId())
+                .parentId(b.getParent().getId())
+                .offeringId(b.getOffering().getId())
+                .status(b.getStatus())
+                .createdAt(b.getCreatedAt())
+                .offering(offering)
+                .build();
+    }
 }

@@ -4,13 +4,13 @@ package com.booking.controller;
 import com.booking.dto.request.AddSessionsRequest;
 import com.booking.dto.request.CreateOfferingRequest;
 import com.booking.dto.response.OfferingResponse;
+import com.booking.dto.response.PagedResponse;
 import com.booking.service.OfferingService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 
 @RestController
@@ -38,10 +38,13 @@ public class TeacherController {
     }
 
     @GetMapping("/offerings")
-    public List<OfferingResponse> getOfferings(
+    public PagedResponse<OfferingResponse> getOfferings(
             @RequestHeader("X-Teacher-Id") Long teacherId,
-            @RequestParam(value = "timezone", required = false) String timezone) {
-        return offeringService.getTeacherOfferings(teacherId, timezone);
+            @RequestParam(value = "timezone", required = false) String timezone,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        return offeringService.getTeacherOfferings(teacherId, timezone, PageRequest.of(page,size));
     }
 
 }

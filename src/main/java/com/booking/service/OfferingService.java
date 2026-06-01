@@ -4,6 +4,7 @@ package com.booking.service;
 import com.booking.dto.request.AddSessionsRequest;
 import com.booking.dto.request.CreateOfferingRequest;
 import com.booking.dto.response.OfferingResponse;
+import com.booking.dto.response.PagedResponse;
 import com.booking.entity.*;
 import com.booking.exception.ForbiddenException;
 import com.booking.exception.InvalidRequestException;
@@ -12,6 +13,8 @@ import com.booking.repository.*;
 import com.booking.util.DtoMapper;
 import com.booking.util.TimezoneUtil;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -93,23 +96,48 @@ public class OfferingService {
     }
 
     @Transactional(readOnly = true)
-    public List<OfferingResponse> getTeacherOfferings(Long teacherId, String viewTimezone) {
-        if (!teacherRepository.existsById(teacherId)) {
-            throw ResourceNotFoundException.of("Teacher", teacherId);
-        }
+    public PagedResponse<OfferingResponse> getTeacherOfferings(Long teacherId, String viewTimezone, PageRequest pageRequest) {
+
+        Teacher teacher = teacherRepository.findById(teacherId)
+                .orElseThrow(() -> ResourceNotFoundException.of("Teacher", teacherId));
+
         ZoneId zone = viewTimezone != null
                 ? TimezoneUtil.parseOrThrow(viewTimezone)
-                : ZoneId.of(teacherRepository.findById(teacherId).orElseThrow().getTimezone());
+                : ZoneId.of(teacher.getTimezone());
 
-        return offeringRepository.findByTeacherIdOrderByIdDesc(teacherId).stream()
-                .map(o -> {
-                    o.getSessions().size();
-                    long booked = bookingRepository.countByOfferingIdAndStatus(o.getId(), Booking.BookingStatus.CONFIRMED);
-                    return DtoMapper.toOfferingResponse(o, zone, booked);
-                })
-                .toList();
+        Page<Offering> offeringPage =
+                offeringRepository.findByTeacherIdOrderByIdDesc(
+                        teacherId,
+                        pageRequest);
+
+        List<OfferingResponse> offerings =
+                offeringPage.getContent()
+                        .stream()
+                        .map(o -> {
+                            o.getSessions().size();
+
+                            long booked =
+                                    bookingRepository.countByOfferingIdAndStatus(
+                                            o.getId(),
+                                            Booking.BookingStatus.CONFIRMED);
+
+                            return DtoMapper.toOfferingResponse(
+                                    o,
+                                    zone,
+                                    booked);
+                        })
+                        .toList();
+
+        return PagedResponse.<OfferingResponse>builder()
+                .data(offerings)
+                .page(offeringPage.getNumber())
+                .size(offeringPage.getSize())
+                .totalElements(offeringPage.getTotalElements())
+                .totalPages(offeringPage.getTotalPages())
+                .first(offeringPage.isFirst())
+                .last(offeringPage.isLast())
+                .build();
     }
-
     private void assertNoSelfOverlap(Session candidate, List<Session> others) {
         for (Session other : others) {
             if (candidate.getStartTime().isBefore(other.getEndTime())
